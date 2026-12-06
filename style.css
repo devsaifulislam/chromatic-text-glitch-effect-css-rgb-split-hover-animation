@@ -1,0 +1,77 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #090B16;
+}
+
+.demo-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background:
+    radial-gradient(
+      circle at center,
+      #20264A 0%,
+      #090B16 75%
+    );
+}
+
+.demo-container {
+  min-width: 300px;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111525;
+  border: 1px solid #29334D;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px #00000060;
+}
+
+.text-chromatic {
+  position: relative;
+  display: inline-block;
+  font-size: 42px;
+  font-weight: 700;
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+.text-chromatic::before,
+.text-chromatic::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.text-chromatic::before {
+  color: #22d3ee;
+  transform: translateX(-2px);
+}
+
+.text-chromatic::after {
+  color: #6366f1;
+  transform: translateX(2px);
+}
+
+.text-chromatic:hover::before,
+.text-chromatic:hover::after {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-chromatic::before,
+  .text-chromatic::after {
+    transition: none;
+  }
+}
